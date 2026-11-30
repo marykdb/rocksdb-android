@@ -4,8 +4,8 @@ plugins {
     id("com.android.library")
 }
 
-val zstdVersion = "1.5.7"
-val zstdSha = "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
+val zstdVersion = providers.gradleProperty("rocksdbZstdVersion").get()
+val zstdSha = "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
 
 group = "io.maryk.zstd"
 version = zstdVersion
@@ -39,7 +39,7 @@ android {
     }
     externalNativeBuild {
         cmake {
-            path = File("$projectDir/zstd-${zstdVersion}/build/cmake/CMakeLists.txt")
+            path = zstdHome.resolve("build/cmake/CMakeLists.txt")
             version = "3.31.3"
         }
     }

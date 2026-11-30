@@ -10,6 +10,9 @@ plugins {
 group = "io.maryk.rocksdb"
 version = "11.8.1.2"
 
+val zstdVersion = providers.gradleProperty("rocksdbZstdVersion").get()
+val zstdHeaders = rootDir.resolve("zstd/zstd-$zstdVersion/lib")
+
 android {
     namespace = "org.rocksdb"
     compileSdk = 36
@@ -31,6 +34,7 @@ android {
                         "-DWITH_ZLIB=ON",
                         "-DWITH_LZ4=ON",
                         "-DWITH_ZSTD=ON",
+                        "-DZSTD_INCLUDE_DIRS=$zstdHeaders",
                         "-DWITH_SNAPPY=ON",
                         "-DWITH_BZ2=ON",
                         "-DWITH_TESTS=OFF",
