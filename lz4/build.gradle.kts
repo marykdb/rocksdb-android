@@ -4,8 +4,8 @@ plugins {
     id("com.android.library")
 }
 
-val lz4Version = "1.10.0"
-val lz4Sha = "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b"
+val lz4Version = "1.11.1"
+val lz4Sha = "683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7"
 
 group = "io.maryk.lz4"
 version = lz4Version
