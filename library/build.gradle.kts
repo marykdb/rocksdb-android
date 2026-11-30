@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "io.maryk.rocksdb"
-version = "11.8.1.2"
+version = "11.8.1.3"
 
 val zstdVersion = providers.gradleProperty("rocksdbZstdVersion").get()
 val zstdHeaders = rootDir.resolve("zstd/zstd-$zstdVersion/lib")
