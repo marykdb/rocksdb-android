@@ -22,6 +22,9 @@ android {
     ndkVersion = "30.0.16248370"
     defaultConfig {
         minSdk = 21
+        aarMetadata {
+            minCompileSdk = 36
+        }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
