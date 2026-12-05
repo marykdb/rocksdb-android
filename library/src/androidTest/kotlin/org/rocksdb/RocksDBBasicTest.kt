@@ -42,7 +42,7 @@ class RocksDBBasicTest {
     @Test
     fun versionAndCompressedTablesSurviveReopen() {
         RocksDB.loadLibrary()
-        assertEquals("11.8.1", RocksDB.rocksdbVersion().toString())
+        assertEquals("11.14.0", RocksDB.rocksdbVersion().toString())
         val cacheDir = InstrumentationRegistry.getInstrumentation().targetContext.cacheDir
         val value = "compressible-value-".repeat(1024).encodeToByteArray()
         for (compression in listOf(

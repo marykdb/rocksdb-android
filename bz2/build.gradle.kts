@@ -14,8 +14,8 @@ val bz2Home = projectDir.resolve("bzip2-$bz2Version")
 
 android {
     namespace = "bz2"
-    compileSdk = 36
-    ndkVersion = "29.0.14206865"
+    compileSdk = 37
+    ndkVersion = "30.0.16248370"
     defaultConfig {
         minSdk = 21
         externalNativeBuild {
@@ -40,7 +40,7 @@ android {
     externalNativeBuild {
         cmake {
             path = File("$projectDir/CMakeLists.txt")
-            version = "3.31.3"
+            version = "4.1.2"
         }
     }
 }

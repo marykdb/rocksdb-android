@@ -8,16 +8,18 @@ plugins {
 }
 
 group = "io.maryk.rocksdb"
-version = "11.8.1.3"
+version = "11.14.0"
 
+val lz4Version = providers.gradleProperty("rocksdbLz4Version").get()
+val lz4Home = rootDir.resolve("lz4/lz4/lz4-$lz4Version")
 val zstdVersion = providers.gradleProperty("rocksdbZstdVersion").get()
 val zstdHeaders = rootDir.resolve("zstd/zstd-$zstdVersion/lib")
 
 android {
     namespace = "org.rocksdb"
-    compileSdk = 36
+    compileSdk = 37
     testBuildType = "release"
-    ndkVersion = "29.0.14206865"
+    ndkVersion = "30.0.16248370"
     defaultConfig {
         minSdk = 21
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -33,6 +35,7 @@ android {
                         "-DPORTABLE=ON",
                         "-DWITH_ZLIB=ON",
                         "-DWITH_LZ4=ON",
+                        "-Dlz4_ROOT_DIR=$lz4Home",
                         "-DWITH_ZSTD=ON",
                         "-DZSTD_INCLUDE_DIRS=$zstdHeaders",
                         "-DWITH_SNAPPY=ON",
@@ -58,7 +61,7 @@ android {
     externalNativeBuild {
         cmake {
             path = File("$projectDir/CMakeLists.txt")
-            version = "3.31.3"
+            version = "4.1.2"
         }
     }
     compileOptions {

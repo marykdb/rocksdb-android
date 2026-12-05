@@ -25,6 +25,6 @@ This project is licensed under the Apache License, Version 2.0 - see the [LICENS
 
 ## Building
 
-Use JDK 17 or newer and the Gradle wrapper. The Android build uses SDK 36,
-NDK 29.0.14206865, and CMake 3.31.3. Initialize the pinned RocksDB sources with
+Use JDK 17 or newer and the Gradle wrapper. The Android build uses SDK 37,
+NDK 30.0.16248370, and CMake 4.1.2. Initialize the pinned RocksDB sources with
 `git submodule update --init` before running `./gradlew :library:assembleRelease`.

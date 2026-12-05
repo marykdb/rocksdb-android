@@ -1,4 +1,4 @@
 [submodule "rocksdb"]
 	path = rocksdb
 	url = git@github.com:marykdb/rocksdb.git
-	branch = 11.8.maryk-android
+	branch = 11.14.maryk-android

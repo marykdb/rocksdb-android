@@ -14,8 +14,8 @@ val zstdHome = projectDir.resolve("zstd-$zstdVersion")
 
 android {
     namespace = "zstd"
-    compileSdk = 36
-    ndkVersion = "29.0.14206865"
+    compileSdk = 37
+    ndkVersion = "30.0.16248370"
     defaultConfig {
         minSdk = 21
         externalNativeBuild {
@@ -40,7 +40,7 @@ android {
     externalNativeBuild {
         cmake {
             path = zstdHome.resolve("build/cmake/CMakeLists.txt")
-            version = "3.31.3"
+            version = "4.1.2"
         }
     }
 }

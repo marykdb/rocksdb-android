@@ -13,7 +13,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class TransactionBatchLockTest {
     @Test
-    fun batchSingleDeleteHonorsLocksInBothColumnFamilies() {
+    fun batchDeleteHonorsLocksInBothColumnFamilies() {
         RocksDB.loadLibrary()
         val cache = InstrumentationRegistry.getInstrumentation().targetContext.cacheDir
         val path = File(cache, "rocksdb-batch-lock-${java.util.UUID.randomUUID()}")
@@ -50,7 +50,7 @@ class TransactionBatchLockTest {
             ReadOptions().use { reads ->
                 WriteBatch().use { batch ->
                     batch.put(family, otherKey, value)
-                    batch.singleDelete(family, key)
+                    batch.delete(family, key)
                     db.beginTransaction(writes).use { transaction ->
                         assertArrayEquals(value, transaction.getForUpdate(reads, family, key, true))
                         val conflict = assertThrows(RocksDBException::class.java) {
